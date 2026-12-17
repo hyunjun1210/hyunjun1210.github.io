@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoForge 가이드 · hyunjun</title>
+<meta name="description" content="Windows 데모 빌드에 정식판 전용 에셋이 들어갔는지 확인하세요. Unity 에디터에서 참조를 추적하고 수정 전후 결과를 비교할 수 있습니다.">
+<meta name="theme-color" content="#090f16">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/demoforge/">
+<link rel="alternate" hreflang="ko" href="/ko/demoforge/">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header><div class="wrap bar"><a class="brand" href="/ko/" aria-label="hyunjun 홈"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#71F1CE" d="M9 3H19L11 37H1ZM29 3H39L31 37H21Z"/><path d="M11 16H30L28 24H9Z" fill="#71F1CE"/><path d="M12 16H16L14 24H10Z" fill="#35AFA4"/></svg>hyunjun</a>
+<nav aria-label="메인"><a href="/ko/#tools">도구</a><a href="/ko/contact/" >문의</a>
+<a class="language" href="/demoforge/" lang="en"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>English</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="product"><div><div class="eyebrow">Unity 6.3 LTS　/　Windows x64</div><h1><img width="80" height="80" class="product-icon" src="/demoforge/Icon.png" alt="">DemoForge</h1><p>Windows 데모 빌드에 정식판 전용 에셋이 들어갔는지 확인하세요. Unity 에디터에서 참조를 추적하고 수정 전후 결과를 비교할 수 있습니다.</p></div><button class="btn secondary watch" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>30초 영상 보기</button></section>
+<section id="steps" class="steps">
+<div><h2>시작 가이드</h2>
+<details class="step" open><summary>샘플 만들기</summary><p>기본 렌더 파이프라인을 쓰는 빈 프로젝트에서 씬을 저장하세요. <b>Tools › DemoForge › Build Audit</b>을 열고 <b>Create Sample Rules</b>를 누르면 정식판 초상화를 참조하는 샘플 씬과 머티리얼이 생성됩니다.</p></details><details class="step" ><summary>초상화 찾기</summary><p><b>Build & Verify</b>를 누르세요. Windows 플레이어에 BossPortrait.png가 포함돼 첫 결과는 <b>FAIL</b>입니다. <b>Inspect reference</b>로 데모 씬과 초상화를 연결하는 Catalog.mat을 찾으세요.</p></details><details class="step" ><summary>다시 빌드하고 비교하기</summary><p>최신 샘플 결과에서 <b>Fix sample & rebuild</b>를 누르면 샘플 머티리얼의 참조가 사라집니다. <b>Compare</b>에서 해결된 항목이 1개인지, 새 결과가 <b>PASS</b>인지 확인하세요.</p></details>
+</div>
+<div class="shots"><a href="/demoforge/01-Start.png" target="_blank" rel="noopener" aria-label="원본 화면 열기 · 샘플 만들기" ><img src="/demoforge/01-Start.png" alt="DemoForge 첫 화면과 샘플 생성 버튼"><span>원본 크기로 보기</span></a><a href="/demoforge/04-Finding.png" target="_blank" rel="noopener" aria-label="원본 화면 열기 · 초상화 찾기" hidden><img src="/demoforge/04-Finding.png" alt="검출된 정식판 초상화와 참조 후보 경로"><span>원본 크기로 보기</span></a><a href="/demoforge/05-Compare.png" target="_blank" rel="noopener" aria-label="원본 화면 열기 · 다시 빌드하고 비교하기" hidden><img src="/demoforge/05-Compare.png" alt="검출 항목 1개가 해결된 비교 화면"><span>원본 크기로 보기</span></a></div>
+</section><section class="questions"><h2>DemoForge 사용법</h2><div><details><summary>내 프로젝트는 어떻게 검사하나요?</summary><p><b>New Demo</b> 또는 <b>New Full</b>로 규칙을 저장하세요. 활성 Windows 빌드 프로필을 선택하거나 공통 씬 목록을 쓰면 비워 두세요. <b>Restricted assets</b>에 파일과 폴더를 끌어 넣고 <b>Preflight</b>, <b>Build & Verify</b>를 실행하세요. 자동 수정은 샘플 전용이므로 실제 참조는 직접 수정합니다.</p></details><details><summary>PASS는 어디까지 확인하나요?</summary><p>플레이어 패킹 보고서의 원본 GUID를 규칙과 비교하고 선택한 플레이어 크기 한도를 검사합니다. 참조 스캔은 후보 경로만 보여줍니다. 외부 번들, Addressables 콘텐츠, StreamingAssets의 별도 파일, 코드, 런타임 다운로드, Steam 디포는 따로 확인하세요. INCOMPLETE는 검사 근거가 부족한 상태입니다.</p></details><details><summary>검증한 환경은 무엇인가요?</summary><p>Windows에서 Unity 6.3 LTS (6000.3.19f1), Windows x64 플레이어, Mono, 기본 렌더 파이프라인으로 검증했습니다. 샘플 실행 전에 Windows 빌드 지원 모듈을 설치하세요.</p></details><details><summary>파일은 어디에 저장되나요?</summary><p>클린 빌드를 실행할 때마다 <code>Builds/DemoForge/</code>에 새 폴더가 생깁니다. 보고서는 내 컴퓨터의 <code>Library/DemoForge/Runs/</code>에 저장됩니다. Library를 지우기 전에 보고서를 백업하세요.</p></details></div></section>
+<div class="support-line"><h2>도움이 필요하신가요?</h2><a class="btn primary" href="/ko/contact/?tool=demoforge"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></svg>지원 문의</a></div><dialog aria-label="DemoForge 사용 영상"><div class="dialogbar">DemoForge <button class="dismiss" aria-label="영상 닫기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div><video aria-label="Unity 에디터에서 DemoForge를 사용하는 무음 영상" src="/demoforge/DemoForge-Walkthrough.mp4" controls playsinline preload="none"></video><a href="/ko/demoforge/#steps">단계별 설명 보기</a></dialog></main>
+<footer><div class="wrap bar"><span>© hyunjun</span><a href="/ko/contact/">문의 및 고객지원</a></div></footer>
+</body></html>
